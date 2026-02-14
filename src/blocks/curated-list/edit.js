@@ -74,6 +74,7 @@ const CuratedListEditorComponent = ( {
 		showSortUi,
 		showAuthor,
 		showExcerpt,
+		showFullContent,
 		showImage,
 		showCaption,
 		minHeight,
@@ -116,7 +117,7 @@ const CuratedListEditorComponent = ( {
 			const posts = await apiFetch( {
 				path: addQueryArgs( '/newspack-listings/v1/listings', {
 					query: { maxItems: MAX_EDITOR_ITEMS, ...query }, // Get up to MAX_EDITOR_ITEMS listings in the editor so we can show all locations.
-					_fields: 'id,title,author,category,tags,excerpt,media,meta,type,sponsors,classes',
+					_fields: 'id,title,author,category,tags,excerpt,content,media,meta,type,sponsors,classes',
 				} ),
 			} );
 			setAttributes( { listingIds: posts.map( post => post.id ) } );
@@ -529,9 +530,18 @@ const CuratedListEditorComponent = ( {
 						<ToggleControl
 							label={ __( 'Show Excerpt', 'newspack-listings' ) }
 							checked={ showExcerpt }
-							onChange={ () => setAttributes( { showExcerpt: ! showExcerpt } ) }
+							onChange={ () => setAttributes( { showExcerpt: ! showExcerpt, ...( ! showExcerpt && { showFullContent: false } ) } ) }
 						/>
 					</PanelRow>
+					{ ! showExcerpt && (
+						<PanelRow>
+							<ToggleControl
+								label={ __( 'Show Full Content', 'newspack-listings' ) }
+								checked={ showFullContent }
+								onChange={ () => setAttributes( { showFullContent: ! showFullContent } ) }
+							/>
+						</PanelRow>
+					) }
 					<RangeControl
 						className="type-scale-slider"
 						label={ __( 'Type Scale', 'newspack-listings' ) }

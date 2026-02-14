@@ -158,7 +158,9 @@ call_user_func(
 
 			<a class="newspack-listings__listing-link" href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>">
 				<?php
-				if ( $attributes['showExcerpt'] ) {
+				if ( ! empty( $attributes['showFullContent'] ) ) {
+					echo wp_kses_post( apply_filters( 'the_content', $post->post_content ) );
+				} elseif ( $attributes['showExcerpt'] ) {
 					echo wp_kses_post( Utils\get_listing_excerpt( $post ) );
 				}
 				?>

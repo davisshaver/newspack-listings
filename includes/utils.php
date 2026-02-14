@@ -261,7 +261,7 @@ function get_listing_excerpt( $post, $excerpt_length = null ) {
  * @return array Formatted array of the attributes we care about.
  */
 function get_request_attributes( $attributes ) {
-	$listing_attributes = [ 'textColor', 'showImage', 'showCaption', 'showCategory', 'showTags', 'showAuthor', 'showExcerpt' ];
+	$listing_attributes = [ 'textColor', 'showImage', 'showCaption', 'showCategory', 'showTags', 'showAuthor', 'showExcerpt', 'showFullContent' ];
 
 	return array_map(
 		function( $attribute ) {

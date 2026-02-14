@@ -370,6 +370,11 @@ final class Api {
 						$item['excerpt'] = Utils\get_listing_excerpt( $post );
 					}
 
+					// If $fields includes content, get the full rendered post content.
+					if ( in_array( 'content', $fields ) ) {
+						$item['content'] = apply_filters( 'the_content', $post->post_content );
+					}
+
 					// If $fields includes media, get the featured image + caption.
 					if ( in_array( 'media', $fields ) ) {
 						$item['media'] = [

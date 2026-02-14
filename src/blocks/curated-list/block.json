@@ -30,6 +30,10 @@
 			"type": "boolean",
 			"default": true
 		},
+		"showFullContent": {
+			"type": "boolean",
+			"default": false
+		},
 		"showImage": {
 			"type": "boolean",
 			"default": true
