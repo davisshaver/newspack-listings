@@ -283,7 +283,7 @@ final class Core {
 				'label'      => __( 'Template', 'newspack-listings' ),
 				'settings'   => [
 					'object_subtype'    => $post_type,
-					'default'           => get_theme_mod( 'newspack_listing_default_template', 'single-wide.php' ),
+					'default'           => get_theme_mod( 'newspack_listing_default_template', 'single.php' ),
 					'type'              => 'string',
 					'sanitize_callback' => 'sanitize_text_field',
 					'single'            => true,
